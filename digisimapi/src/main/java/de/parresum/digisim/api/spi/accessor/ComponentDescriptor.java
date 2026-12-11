@@ -23,6 +23,8 @@ import java.beans.PropertyDescriptor;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.apache.commons.lang3.ArrayUtils;
+
 import de.parresum.digisim.api.CircuitComponent;
 import de.parresum.digisim.api.annotations.Pin;
 import de.parresum.digisim.api.annotations.Pins;
@@ -66,12 +68,12 @@ public class ComponentDescriptor {
             if (pins != null) {
                // search specialited pin definition
                for (Pin p : pins.value()) {
-                  if (p.component().equals(libName)) {
+                  if (p.components() != null && ArrayUtils.contains(p.components(), libName)) {
                      // if special pin version is found, take this
                      pin = p;
                      // don't need to search further definitions
                      break;
-                  } else if (p.component().equals("")) {
+                  } else if (p.components() == null || p.components().length == 0) {
                      // if general definition is found, take this and check further pins
                      pin = p;
                   }
