@@ -55,13 +55,13 @@ public class JKFlipFlop extends AbstractFlipFlop {
    @Override
    protected State flipFlop(final State cur) {
 
-      if (j.get() == State.HIGH && k.get() == State.HIGH) {
+      if (j != null && j.get() == State.HIGH && k.get() == State.HIGH) {
          return cur.not();
       }
-      if (j.get() == State.HIGH) {
+      if (j != null && j.get() == State.HIGH) {
          return State.HIGH;
       }
-      if (k.get() == State.HIGH) {
+      if (k != null && k.get() == State.HIGH) {
          return State.LOW;
       }
       return cur;

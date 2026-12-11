@@ -48,6 +48,8 @@ public class Driver extends AbstractComponent implements StateListener, Out {
 
    private boolean inverting = false;
 
+   private State enableActive = State.HIGH;
+
    public Driver(final String name) {
       super(name);
       wire = new Wire(name + ".LatchOut");
@@ -66,6 +68,14 @@ public class Driver extends AbstractComponent implements StateListener, Out {
       this.inverting = inverting;
    }
 
+   /**
+    * @param enableLow the enableLow to set
+    */
+   public void setEnableLow(boolean enableLow) {
+      this.enableActive = enableLow ? State.LOW : State.HIGH;
+   }
+
+   // ----------------------------------- o -----------------------------------
    /**
     * set the input wire
     *
@@ -113,7 +123,7 @@ public class Driver extends AbstractComponent implements StateListener, Out {
    // ----------------------------------- o -----------------------------------
    protected State calculate() {
 
-      if (enable == null || enable.get() == State.LOW) {
+      if (enable == null || enable.get() != enableActive) {
          return State.OPEN;
       } else {
          boolean input = getState(in);
@@ -132,11 +142,6 @@ public class Driver extends AbstractComponent implements StateListener, Out {
    @Override
    public void stateChanged(final Wire src, final State oldState, final State newState) {
       State current = calculate();
-      // TODO: remove open
-      if ((current != out.get() && current != State.OPEN)) {
-         log.debug("Change {} through Wire {} from {} to {}. previous {}", wire, src, oldState, newState, out.get());
-         log.debug("  now: {}", current);
-      }
       wire.set(current);
    }
 
