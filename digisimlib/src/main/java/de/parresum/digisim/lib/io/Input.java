@@ -137,7 +137,7 @@ public class Input extends Box implements CircuitComponent, ChangeListener, Out,
       }
 
       if (output.isTriState()) {
-         final Wire tmp = new Wire("tmp");
+         final Wire tmp = new Wire(output.getName() + ".InputTmp");
          output.addWire(tmp);
          output = tmp;
       }

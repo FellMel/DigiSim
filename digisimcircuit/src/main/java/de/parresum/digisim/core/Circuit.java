@@ -101,6 +101,7 @@ public class Circuit {
          case OPEN_COLLECTOR:
          case TRI_STATE:
             // TODO: TriState-Input
+            connection.getWire().setTriState();
             inputs.add(new Input(formatConnectionName(connection.getName()), connection.getWire()));
             outputs.add(new Output(formatConnectionName(connection.getName()), connection.getWire()));
             break;

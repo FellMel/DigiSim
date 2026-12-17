@@ -60,7 +60,6 @@ public class ComponentDescriptor {
       creator = new ComponentCreator(clazz);
 
       BeanInfo bean = Introspector.getBeanInfo(clazz);
-
       for (PropertyDescriptor prop : bean.getPropertyDescriptors()) {
          if (prop.getWriteMethod() != null) {
             Pins pins = prop.getWriteMethod().getAnnotation(Pins.class);
